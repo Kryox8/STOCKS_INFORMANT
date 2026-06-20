@@ -1,0 +1,26 @@
+name: Stock Tracker
+
+on:
+  schedule:
+    - cron: '0 1 * * 2-6'
+  workflow_dispatch:
+
+jobs:
+  check_stock:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install dependencies
+        run: pip install requests twilio
+      - name: Run stock tracker
+        env:
+          SMS_API_SID: ${{ secrets.SMS_API_SID }}
+          SMS_AUTH_TOKEN: ${{ secrets.SMS_AUTH_TOKEN }}
+          NEWS_API: ${{ secrets.NEWS_API }}
+          ALPHA_ADVANTAGE_API_KEY: ${{ secrets.ALPHA_ADVANTAGE_API_KEY }}
+          PERSONAL_PHONE_NUM: ${{ secrets.PERSONAL_PHONE_NUM }}
+        run: python main.py
